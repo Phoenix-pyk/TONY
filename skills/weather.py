@@ -8,10 +8,12 @@ API_URL = "https://api.open-meteo.com/v1/forecast"
 
 
 def load_config():
+    """Read TONY's settings from config.json."""
     with open(CONFIG_PATH) as f:
         return json.load(f)
 
 def fetch_forecast(location):
+    """Fetch weather forecast from Open-Meteo API."""
     params = {
         "latitude": location["latitude"],
         "longitude": location["longitude"],
@@ -24,7 +26,17 @@ def fetch_forecast(location):
     with urlopen(f"{API_URL}?{urlencode(params)}", timeout=10) as response:
         return json.load(response)
 
+def line_up_hours(forecast):
+    """Turn Open-Meteo's separate lists into one dictionary per hour."""
+    hourly = forecast["hourly"]
+    hours = []
+    for i in range(len(hourly["time"])):
+        # Item i in every list belongs to the same hour
+        hours.append({name: values[i] for name, values in hourly.items()})
+    return hours
+
 
 config = load_config()
 forecast = fetch_forecast(config["location"])
-print(len(forecast["hourly"]["time"]))
+hours = line_up_hours(forecast)
+print(hours[0])
