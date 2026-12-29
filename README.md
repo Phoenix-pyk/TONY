@@ -1,6 +1,6 @@
 # TONY
 
-TONY is a home AI inspired by Jarvis, built block by block on a Raspberry Pi 5 running Home Assistant OS.
+TONY is a home AI inspired by Tony Stark(Iron Man)'s Jarvis, built block by block on a Raspberry Pi 5 running Home Assistant OS.
 
 Generic assistants read you the weather. TONY should tell you what to do about it: leave the umbrella, take the raincoat.
 
