@@ -35,8 +35,18 @@ def line_up_hours(forecast):
         hours.append({name: values[i] for name, values in hourly.items()})
     return hours
 
+def find_highlights(hours):
+    """Pick out the hours that matter most for going outside"""
+    return{
+        "coldest": min(hours, key=lambda hour: hour["temperature_2m"]),
+        "hottest": max(hours, key=lambda hour: hour["temperature_2m"]),
+        "rainiest": max(hours, key=lambda hour: hour["precipitation_probability"]),
+        "gustiest": max(hours, key=lambda hour: hour["wind_gusts_10m"]),
+        "clouds": sum(hour["cloud_cover"] for hour in hours) / len(hours),
+    }
 
 config = load_config()
 forecast = fetch_forecast(config["location"])
 hours = line_up_hours(forecast)
-print(hours[0])
+highlights = find_highlights(hours)
+print(highlights["coldest"])
